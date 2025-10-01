@@ -1,0 +1,208 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ActionCentre_Retraining" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/document-processing-contracts/results" xmlns:p1="http://schemas.uipath.com/workflow/activities/document-processing-contracts/dom" xmlns:p2="http://schemas.uipath.com/workflow/activities/intelligentocr/training" xmlns:p3="http://schemas.uipath.com/workflow/activities/documentunderstanding-ml" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_ValidatedExtraction" Type="InArgument(p:ExtractionResult)" />
+    <x:Property Name="in_DocPath_AC" Type="InArgument(x:String)" />
+    <x:Property Name="in_DocText_AC" Type="InArgument(x:String)" />
+    <x:Property Name="in_DOM_AC" Type="InArgument(p1:Document)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <this:ActionCentre_Retraining.in_ValidatedExtraction>
+    <InArgument x:TypeArguments="p:ExtractionResult" />
+  </this:ActionCentre_Retraining.in_ValidatedExtraction>
+  <this:ActionCentre_Retraining.in_DocPath_AC>
+    <InArgument x:TypeArguments="x:String" />
+  </this:ActionCentre_Retraining.in_DocPath_AC>
+  <this:ActionCentre_Retraining.in_DocText_AC>
+    <InArgument x:TypeArguments="x:String" />
+  </this:ActionCentre_Retraining.in_DocText_AC>
+  <this:ActionCentre_Retraining.in_DOM_AC>
+    <InArgument x:TypeArguments="p1:Document" />
+  </this:ActionCentre_Retraining.in_DOM_AC>
+  <this:ActionCentre_Retraining.in_Config>
+    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" />
+  </this:ActionCentre_Retraining.in_Config>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>568,1006</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ActionCentre_Retraining_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.Results</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.Dom</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.IntelligentOCR.Activities.Training</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.Training</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.DocumentUnderstanding.ML.Activities</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.DataExtraction</x:String>
+      <x:String>UiPath.DocumentUnderstanding.ML.Activities.Editors</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.DocumentProcessing.Contracts</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.DocumentUnderstanding.ML.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Persistence.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ActionCentre_Retraining" sap:VirtualizedContainerService.HintSize="578,941" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="516,830" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <p2:TrainExtractorsScope DisplayName="Train Extractors Scope" DocumentObjectModel="[in_DOM_AC]" DocumentPath="[in_DocPath_AC]" DocumentText="[in_DocText_AC]" sap:VirtualizedContainerService.HintSize="478,602" HumanValidatedData="[in_ValidatedExtraction]" sap2010:WorkflowViewState.IdRef="TrainExtractorsScope_1" TaxonomyConfiguration="{}{&quot;TaxonomyMappings&quot;:{&quot;UI40b8f6154b544ddd8a761cf30db98436&quot;:{&quot;DocumentTypeMappings&quot;:{&quot;Invoices.Invoices.Invoices&quot;:{&quot;FieldMappings&quot;:{&quot;Invoices.Invoices.Invoices.table&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.table&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;items\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.table.Description&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.table.Description&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;description\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.table.Amount&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.table.Amount&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;line-amount\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.table.Period&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.table.Period&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;unit-price\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.table.PAXDescription&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.table.PAXDescription&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;item-po-no\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.table.PAXCount&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.table.PAXCount&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;quantity\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.VendorName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.VendorName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;name\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.Country&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.Country&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;billing-addr\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.InvoiceNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.InvoiceNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;invoice-no\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.InvoiceDate&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.InvoiceDate&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;date\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.TaxAmount&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.TaxAmount&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;tax\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.TaxDescription&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.TaxDescription&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;vatdescription\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.TaxPercentage&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.TaxPercentage&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;tax-rate\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.GSTAmount&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.GSTAmount&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Invoices.Invoices.Invoices.GSTDescription&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.GSTDescription&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;gstdescription\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.GSTPercentage&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.GSTPercentage&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Invoices.Invoices.Invoices.NetAmount&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.NetAmount&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;net-amount\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.TotalAmount&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.TotalAmount&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;total\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.DueDate&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.DueDate&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;due-date\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.DisputePeriod&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.DisputePeriod&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;disputeperiod\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.VendorEmailAddress&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.VendorEmailAddress&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;vendor-email\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.LatePaymentPenalty&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.LatePaymentPenalty&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;late-payment-penalty\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.Currency&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.Currency&quot;,&quot;ExtractorTaxonomyFieldId&quot;:&quot;\&quot;currency\&quot;&quot;,&quot;ShouldExtract&quot;:true},&quot;Invoices.Invoices.Invoices.ConversionRate&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Invoices.Invoices.Invoices.ConversionRate&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false}},&quot;ExtractorDocumentTypeId&quot;:&quot;\&quot;\&quot;&quot;}}}},&quot;ExtractorMinimumConfidence&quot;:{&quot;UI40b8f6154b544ddd8a761cf30db98436&quot;:&quot;0&quot;},&quot;ExtractorsAliases&quot;:{&quot;UI40b8f6154b544ddd8a761cf30db98436&quot;:&quot;A&quot;},&quot;DocumentTypeOptionsByExtractor&quot;:{&quot;UI40b8f6154b544ddd8a761cf30db98436&quot;:[{&quot;FieldId&quot;:&quot;&quot;,&quot;SubOptions&quot;:[{&quot;FieldId&quot;:&quot;name&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;billing-addr&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;invoice-no&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;date&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;tax&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;total&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;net-amount&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;due-date&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;vendor-email&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;tax-rate&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;gstdescription&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;vatdescription&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;disputeperiod&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;late-payment-penalty&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;currency&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;items&quot;,&quot;SubOptions&quot;:[{&quot;FieldId&quot;:&quot;description&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;quantity&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;unit-price&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;line-amount&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null},{&quot;FieldId&quot;:&quot;item-po-no&quot;,&quot;SubOptions&quot;:null,&quot;Metadata&quot;:null}],&quot;Metadata&quot;:null}],&quot;Metadata&quot;:null}]}}">
+          <p2:TrainExtractorsScope.Trainables>
+            <p3:MachineLearningExtractorTrainer AvailableDatasets="{x:Null}" AvailableMLSkills="{x:Null}" Endpoint="{x:Null}" OutputFolder="{x:Null}" SelectedDataset="{x:Null}" SelectedMLSkill="{x:Null}" SelectedProject="{x:Null}" Configuration="{}{&quot;Endpoint&quot;:&quot;https://ai-uipath-we-b.deskover.com/public/mlskills/d627c58d-cfa9-4e95-b60e-19bb36050e75/78458642-5fcf-40f3-a61e-d237f2e7b256/passengertaxreconciliation&quot;,&quot;ApiKey&quot;:&quot;lfZ89462zzLiZKLehQ2HJrje6gZStG+2hrYVA06wHlxEZKoA3zdMKYvyFzMN/WAnPAE6ig/lOfbe4yLr5kda2A==&quot;,&quot;AvailableMLSkills&quot;:[]}" DisplayName="Machine Learning Extractor Trainer" sap:VirtualizedContainerService.HintSize="234,350" sap2010:WorkflowViewState.IdRef="MachineLearningExtractorTrainer_1" PersistenceId="UI40b8f6154b544ddd8a761cf30db98436" PublicDatasetApiKey="[in_Config(&quot;DU_DataSet_API_Key&quot;).ToString]" PublicDatasetEndpoint="[in_Config(&quot;DU_DataSet_EndPoint&quot;).ToString]" RetryOnFailure="True" Timeout="100000">
+              <p3:MachineLearningExtractorTrainer.AvailableProjects>
+                <scg:List x:TypeArguments="x:String" Capacity="1">
+                  <x:String>testAI</x:String>
+                </scg:List>
+              </p3:MachineLearningExtractorTrainer.AvailableProjects>
+              <p3:MachineLearningExtractorTrainer.DocumentObjectModel>
+                <InArgument x:TypeArguments="p1:Document">
+                  <DelegateArgumentValue x:TypeArguments="p1:Document">
+                    <DelegateInArgument x:TypeArguments="p1:Document" Name="DocumentObjectModel" />
+                  </DelegateArgumentValue>
+                </InArgument>
+              </p3:MachineLearningExtractorTrainer.DocumentObjectModel>
+              <p3:MachineLearningExtractorTrainer.DocumentPath>
+                <InArgument x:TypeArguments="x:String">
+                  <DelegateArgumentValue x:TypeArguments="x:String">
+                    <DelegateInArgument x:TypeArguments="x:String" Name="DocumentPath" />
+                  </DelegateArgumentValue>
+                </InArgument>
+              </p3:MachineLearningExtractorTrainer.DocumentPath>
+              <p3:MachineLearningExtractorTrainer.DocumentText>
+                <InArgument x:TypeArguments="x:String">
+                  <DelegateArgumentValue x:TypeArguments="x:String">
+                    <DelegateInArgument x:TypeArguments="x:String" Name="DocumentText" />
+                  </DelegateArgumentValue>
+                </InArgument>
+              </p3:MachineLearningExtractorTrainer.DocumentText>
+              <p3:MachineLearningExtractorTrainer.HumanValidatedData>
+                <InArgument x:TypeArguments="p:ExtractionResult[]">
+                  <DelegateArgumentValue x:TypeArguments="p:ExtractionResult[]">
+                    <DelegateInArgument x:TypeArguments="p:ExtractionResult[]" Name="HumanValidatedData" />
+                  </DelegateArgumentValue>
+                </InArgument>
+              </p3:MachineLearningExtractorTrainer.HumanValidatedData>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </p3:MachineLearningExtractorTrainer>
+          </p2:TrainExtractorsScope.Trainables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </p2:TrainExtractorsScope>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="482,21" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,141" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Error" Message="[&quot;Retrain failed for : &quot;]" />
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>

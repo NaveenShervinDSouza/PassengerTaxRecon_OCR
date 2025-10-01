@@ -1,0 +1,17 @@
+Dear Manager, <br><br><br>
+
+
+Total no. of tasks : {0} <br><br>
+
+Please action on the tasks that has been assigned to you. <i><a href="{1}">Click here</i></a><br><br><br>
+
+
+
+
+
+This is a message from Digital Robot.<br><br><br>
+
+
+
+Regards, <br>
+Digital RPA Robot

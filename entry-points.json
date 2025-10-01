@@ -1,0 +1,22 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "f9a26374-22b2-4276-87c3-d59812350483",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_OrchestratorQueueName": {
+            "type": "string"
+          },
+          "BreakTriggerScopeInArgument": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

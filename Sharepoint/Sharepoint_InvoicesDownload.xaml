@@ -1,0 +1,286 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Sharepoint_InvoicesDownload" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:o="clr-namespace:Office365_Onedrive_FileOrFolderActivities;assembly=Office365_Onedrive_FileOrFolderActivities" xmlns:oo="clr-namespace:Office365_Onedrive_FileOrFolderActivities.Onedrive_File;assembly=Office365_Onedrive_FileOrFolderActivities" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_ApplicationID" Type="InArgument(x:String)" />
+    <x:Property Name="in_SecretID" Type="InArgument(x:String)" />
+    <x:Property Name="in_OnedriveFolderPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_TenantID" Type="InArgument(x:String)" />
+    <x:Property Name="in_SiteURL" Type="InArgument(x:String)" />
+    <x:Property Name="in_FileExtension" Type="InArgument(x:String)" />
+    <x:Property Name="in_LocalInputFolder" Type="InArgument(x:String)" />
+    <x:Property Name="in_BOTRunMonth" Type="InArgument(x:String)" />
+    <x:Property Name="in_BOTRunYear" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:Sharepoint_InvoicesDownload.in_ApplicationID>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Sharepoint_InvoicesDownload.in_ApplicationID>
+  <this:Sharepoint_InvoicesDownload.in_SecretID>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Sharepoint_InvoicesDownload.in_SecretID>
+  <this:Sharepoint_InvoicesDownload.in_OnedriveFolderPath>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Sharepoint_InvoicesDownload.in_OnedriveFolderPath>
+  <this:Sharepoint_InvoicesDownload.in_TenantID>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Sharepoint_InvoicesDownload.in_TenantID>
+  <this:Sharepoint_InvoicesDownload.in_SiteURL>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Sharepoint_InvoicesDownload.in_SiteURL>
+  <this:Sharepoint_InvoicesDownload.in_FileExtension>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Sharepoint_InvoicesDownload.in_FileExtension>
+  <this:Sharepoint_InvoicesDownload.in_LocalInputFolder>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Sharepoint_InvoicesDownload.in_LocalInputFolder>
+  <this:Sharepoint_InvoicesDownload.in_BOTRunMonth>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Sharepoint_InvoicesDownload.in_BOTRunMonth>
+  <this:Sharepoint_InvoicesDownload.in_BOTRunYear>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Sharepoint_InvoicesDownload.in_BOTRunYear>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>806,2963</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Sharepoint_InvoicesDownload_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="68">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>Office365_Onedrive_FileOrFolderActivities</x:String>
+      <x:String>Office365_Onedrive_FileOrFolderActivities.Onedrive_File</x:String>
+      <x:String>Microsoft.Graph</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Enums</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="120">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>Office365_Onedrive_FileOrFolderActivities</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices.RuntimeInformation</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.DocumentUnderstanding.ML.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Persistence.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Sharepoint_InvoicesDownload" sap:VirtualizedContainerService.HintSize="816,2898" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="s:String[]" Name="CountryCodes" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Assign - Month n Year to folder path dynamically" sap:VirtualizedContainerService.HintSize="754,82" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[in_OnedriveFolderPath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[in_OnedriveFolderPath.Replace("Month",in_BOTRunMonth).Replace("Year",in_BOTRunYear)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign - FullPath for LocalInputFolder" sap:VirtualizedContainerService.HintSize="754,82" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[in_LocalInputFolder]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.GetFullPath(in_LocalInputFolder)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <o:GetPaths_FilesOrFolders out_DriveItemResults="{x:Null}" out_FilePaths="{x:Null}" DisplayName="GetPaths_FilesOrFolders -country codes" sap:VirtualizedContainerService.HintSize="754,141" sap2010:WorkflowViewState.IdRef="GetPaths_FilesOrFolders_1" in_ApplicationId="[in_ApplicationID]" in_ApplicationSecret="[in_SecretID]" in_FolderOrFile="Folder" in_OnedriveFolderPath="[in_OnedriveFolderPath]" in_SiteUrl="[in_SiteURL]" in_TenantId="[in_TenantID]" out_FolderPaths="[CountryCodes]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="754,141" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Country codes: &quot;+ CountryCodes.Count.ToString]" />
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each - Country codes" sap:VirtualizedContainerService.HintSize="754,2181" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[CountryCodes]">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="x:String">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:String" Name="CountryCode" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Body - each country code" sap:VirtualizedContainerService.HintSize="720,1995" sap2010:WorkflowViewState.IdRef="Sequence_4">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="s:String[]" Name="DocumentNumbers" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <o:GetPaths_FilesOrFolders out_DriveItemResults="{x:Null}" out_FilePaths="{x:Null}" DisplayName="GetPaths_FilesOrFolders - Document numbers" sap:VirtualizedContainerService.HintSize="678,141" sap2010:WorkflowViewState.IdRef="GetPaths_FilesOrFolders_2" in_ApplicationId="[in_ApplicationID]" in_ApplicationSecret="[in_SecretID]" in_FolderOrFile="Folder" in_OnedriveFolderPath="[CountryCode]" in_SiteUrl="[in_SiteURL]" in_TenantId="[in_TenantID]" out_FolderPaths="[DocumentNumbers]" />
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="678,141" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Country : &quot;+ CountryCode+&quot; and  Document Numbers: &quot;+String.Join(&quot;, &quot;,DocumentNumbers)]" />
+            <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each - Document Numbers" sap:VirtualizedContainerService.HintSize="678,1545" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[DocumentNumbers]">
+              <ui:ForEach.Body>
+                <ActivityAction x:TypeArguments="x:String">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:String" Name="DocumentNumber" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Body - each document number" sap:VirtualizedContainerService.HintSize="644,1359" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="x:String" Name="DocNumber" />
+                      <Variable x:TypeArguments="s:String[]" Name="FilePaths" />
+                    </Sequence.Variables>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <o:GetPaths_FilesOrFolders out_DriveItemResults="{x:Null}" out_FolderPaths="{x:Null}" DisplayName="GetPaths_FilesOrFolders - PDF " sap:VirtualizedContainerService.HintSize="602,141" sap2010:WorkflowViewState.IdRef="GetPaths_FilesOrFolders_3" in_ApplicationId="[in_ApplicationID]" in_ApplicationSecret="[in_SecretID]" in_FolderOrFile="File" in_OnedriveFolderPath="[DocumentNumber]" in_SiteUrl="[in_SiteURL]" in_TenantId="[in_TenantID]" out_FilePaths="[FilePaths]" />
+                    <Assign DisplayName="Assign - Doc Number" sap:VirtualizedContainerService.HintSize="602,82" sap2010:WorkflowViewState.IdRef="Assign_1">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[DocNumber]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[DocumentNumber.Replace(CountryCode,"").Replace("/","")]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each - PDF Paths" sap:VirtualizedContainerService.HintSize="602,968" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[FilePaths]">
+                      <ui:ForEach.Body>
+                        <ActivityAction x:TypeArguments="x:String">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="x:String" Name="FilePath" />
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Body - each PDF " sap:VirtualizedContainerService.HintSize="568,782" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <If Condition="[Path.GetExtension(FilePath).Trim.Equals(in_FileExtension.ToString.ToLower.Trim) AndAlso FilePath.Replace(DocumentNumber,&quot;&quot;).Replace(&quot;/&quot;,&quot;&quot;).Contains(DocNumber)]" DisplayName="If - file is PDF and contains document number only then download it" sap:VirtualizedContainerService.HintSize="526,694" sap2010:WorkflowViewState.IdRef="If_1">
+                              <If.Then>
+                                <Sequence sap:VirtualizedContainerService.HintSize="492,432" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <Sequence DisplayName="Sequence - download file" sap:VirtualizedContainerService.HintSize="450,344" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <oo:DownloadFile DisplayName="DownloadFile - PDF" sap:VirtualizedContainerService.HintSize="388,52" sap2010:WorkflowViewState.IdRef="DownloadFile_2" in_ApplicationId="[in_ApplicationID]" in_ApplicationSecret="[in_SecretID]" in_DestinationFolderPath="[in_LocalInputFolder]" in_FolderOrFile="File" in_SiteUrl="[in_SiteURL]" in_SourceFolderOrFilePath="[FilePath]" in_TenantId="[in_TenantID]">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                    </oo:DownloadFile>
+                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="388,141" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Downloading completed for for the file: &quot;+FilePath]" />
+                                  </Sequence>
+                                </Sequence>
+                              </If.Then>
+                              <If.Else>
+                                <Sequence DisplayName="" sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </Sequence>
+                              </If.Else>
+                            </If>
+                          </Sequence>
+                        </ActivityAction>
+                      </ui:ForEach.Body>
+                    </ui:ForEach>
+                  </Sequence>
+                </ActivityAction>
+              </ui:ForEach.Body>
+            </ui:ForEach>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:ForEach>
+  </Sequence>
+</Activity>

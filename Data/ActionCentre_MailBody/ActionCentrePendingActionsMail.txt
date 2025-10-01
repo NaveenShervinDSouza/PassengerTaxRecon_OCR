@@ -1,0 +1,17 @@
+Dear Manager, <br><br><br>
+
+
+Total no. of pending tasks : {0} <br><br>
+
+Kindly action on the tasks that is currently pending in the action centre. <i><a href="{1}">Click here</i></a><br><br><br>
+
+
+
+
+
+This is a message from Digital Robot.<br><br><br>
+
+
+
+Regards, <br>
+Digital RPA Robot
